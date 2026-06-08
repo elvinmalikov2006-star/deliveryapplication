@@ -23,8 +23,8 @@ public class CourierController {
     }
 
     @GetMapping("/available")
-    public List<CourierResponseDto> getCourierByStatus(){
-        return courierService.getCourierByStatus();
+    public List<CourierResponseDto> getAvailableCouriers(){
+        return courierService.getAvailableCouriers();
     }
 
     @GetMapping("/{id}")

@@ -1,5 +1,6 @@
 package com.example.msorderservice.controller;
 
+import com.example.msorderservice.client.dto.CourierResponseDto;
 import com.example.msorderservice.dto.OrderRequestDto;
 import com.example.msorderservice.dto.OrderResponseDto;
 import com.example.msorderservice.service.OrderService;
@@ -21,7 +22,7 @@ public class OrderController {
     @PostMapping
     @ResponseStatus(CREATED)
     public void createdNewOrder(@Valid @RequestBody OrderRequestDto orderRequestDto){
-        orderService.createdNewOrder(orderRequestDto);
+        orderService.createNewOrder(orderRequestDto);
     }
 
     @GetMapping
@@ -34,15 +35,18 @@ public class OrderController {
         return orderService.getOrderById(id);
     }
 
-    @PatchMapping("/{id}")
-    @ResponseStatus(CREATED)
+    @PatchMapping("/pickup/{id}")
     public void pickUpOrder(@PathVariable Long id){
         orderService.pickUpOrder(id);
     }
 
-    @PatchMapping("/{id}")
-    @ResponseStatus(CREATED)
+    @PatchMapping("/delivery/{id}")
     public void deliveryOrder(@PathVariable Long id){
         orderService.deliveryOrder(id);
+    }
+
+    @GetMapping("/available")
+    public List<CourierResponseDto> getAvailableCouriers(){
+        return orderService.getAvailableCouriers();
     }
 }

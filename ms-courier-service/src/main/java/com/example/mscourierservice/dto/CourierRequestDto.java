@@ -1,6 +1,5 @@
 package com.example.mscourierservice.dto;
 
-import com.example.mscourierservice.enums.CourierStatus;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,5 +11,4 @@ import lombok.Setter;
 @NoArgsConstructor
 public class CourierRequestDto {
     private String name;
-    private CourierStatus status;
 }

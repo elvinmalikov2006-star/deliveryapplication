@@ -9,5 +9,5 @@ import java.util.List;
 @FeignClient(name = "ms-courier-service", url = "http://localhost:8080/couriers/available")
 public interface CourierClient {
     @GetMapping
-    List<CourierResponseDto> getCourierByStatus();
+    List<CourierResponseDto> getAvailableCouriers();
 }

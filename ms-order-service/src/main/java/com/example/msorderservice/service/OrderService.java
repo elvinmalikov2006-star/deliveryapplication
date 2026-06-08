@@ -35,11 +35,12 @@ public class OrderService {
     private final CourierClient courierClient;
     private final AmqpTemplate amqpTemplate;
     private final ObjectMapper objectMapper;
-    private final String queueName = "order.queue";
+    private final String queueName = "courier.assigned.queue";
+    private final String queueName1 = "courier.delivery.queue";
 
-    public void createdNewOrder(OrderRequestDto orderRequestDto){
-        log.info("createdNewOrder.start");
-        List<CourierResponseDto> couriers = courierClient.getCourierByStatus();
+    public void createNewOrder(OrderRequestDto orderRequestDto){
+        log.info("createNewOrder.start");
+        List<CourierResponseDto> couriers = courierClient.getAvailableCouriers();
         if (couriers.isEmpty()){
             throw new NoAvailableCourierException("No available courier");
         }
@@ -56,7 +57,7 @@ public class OrderService {
         orderAssigned.setCourierId(savedOrder.getCourierId());
 
         amqpTemplate.convertAndSend(queueName, objectMapper.writeValueAsString(orderAssigned));
-        log.info("createdNewOrder.end");
+        log.info("createNewOrder.end");
     }
 
     public List<OrderResponseDto> getAll(){
@@ -91,7 +92,7 @@ public class OrderService {
         if (orderEntity.getStatus() != PICK_UP){
             throw new MustBePickUpFirstException("Order must be pick up first");
         }
-        orderEntity.setStatus(DELIVERY);
+        orderEntity.setStatus(DELIVERED);
         OrderEntity savedOrder = orderRepository.save(orderEntity);
 
         OrderDelivery orderDelivery = new OrderDelivery();
@@ -99,7 +100,11 @@ public class OrderService {
         orderDelivery.setCourierId(savedOrder.getCourierId());
         orderDelivery.setPrice(savedOrder.getPrice());
 
-        amqpTemplate.convertAndSend(queueName, objectMapper.writeValueAsString(orderDelivery));
+        amqpTemplate.convertAndSend(queueName1, objectMapper.writeValueAsString(orderDelivery));
         log.info("deliveryOrder.end");
+    }
+
+    public List<CourierResponseDto> getAvailableCouriers(){
+        return courierClient.getAvailableCouriers();
     }
 }

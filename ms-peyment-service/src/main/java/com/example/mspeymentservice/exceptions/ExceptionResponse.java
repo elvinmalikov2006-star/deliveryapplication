@@ -1,4 +1,4 @@
-package com.example.mscourierservice.queue.dto;
+package com.example.mspeymentservice.exceptions;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,8 +9,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class OrderDelivery {
-    private Long courierId;
-    private Long orderId;
-    private Double price;
+public class ExceptionResponse {
+    private String code;
+    private String message;
 }

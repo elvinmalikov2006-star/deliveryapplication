@@ -1,6 +1,5 @@
 package com.example.msorderservice.mapper;
 
-import com.example.msorderservice.client.dto.CourierStatus;
 import com.example.msorderservice.dao.entity.OrderEntity;
 import com.example.msorderservice.dto.OrderRequestDto;
 import com.example.msorderservice.dto.OrderResponseDto;

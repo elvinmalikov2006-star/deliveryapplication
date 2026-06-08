@@ -1,0 +1,16 @@
+spring:
+  rabbitmq:
+    host: localhost
+    username: guest
+    password: guest
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 3s
+          max-interval: 5
+        missing-queues-fatal: false
+
+server:
+  port: 9999

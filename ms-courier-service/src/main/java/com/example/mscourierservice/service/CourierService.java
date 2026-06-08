@@ -13,8 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static com.example.mscourierservice.enums.CourierStatus.FREE;
-import static com.example.mscourierservice.mapper.CourierMapper.mapToEntityToRequest;
-import static com.example.mscourierservice.mapper.CourierMapper.mapToEntityToResponse;
+import static com.example.mscourierservice.mapper.CourierMapper.*;
 
 @Service
 @RequiredArgsConstructor
@@ -38,7 +37,7 @@ public class CourierService {
         return mapToEntityToResponse(courierEntity);
     }
 
-    public List<CourierResponseDto> getCourierByStatus(){
+    public List<CourierResponseDto> getAvailableCouriers(){
         return courierRepository.findCourierEntityByStatus(FREE)
                 .stream()
                 .map(CourierMapper::mapToEntityToResponse)
@@ -46,6 +45,6 @@ public class CourierService {
     }
 
     public void addNewCourier(CourierRequestDto courierRequestDto){
-        courierRepository.save(mapToEntityToRequest(courierRequestDto));
+        courierRepository.save(mapToRequestToEntity(courierRequestDto));
     }
 }

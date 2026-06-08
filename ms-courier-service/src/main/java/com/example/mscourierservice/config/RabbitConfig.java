@@ -7,25 +7,50 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitConfig {
 
-    private final String queueName = "courier.queue";
-    private final String exchangeName = "courier.exchange";
-    private final String routingKey = "courier.key";
+    private final String queueName = "courier.assigned.queue";
+    private final String exchangeName = "courier.assigned.exchange";
+    private final String routingKey = "courier.assigned.key";
+
+    private final String queueName1 = "courier.delivered.queue";
+    private final String exchangeName1 = "courier.delivered.exchange";
+    private final String routingKey1 = "courier.delivered.key";
+
 
     @Bean
-    public Queue courierQueue(){
+    public Queue courierAssignedQueue(){
         return QueueBuilder.durable(queueName).build();
     }
 
     @Bean
-    public DirectExchange courierExchange(){
+    public DirectExchange courierAssignedExchange(){
         return new DirectExchange(exchangeName);
     }
 
     @Bean
-    public Binding courierBinding(){
+    public Binding courierAssignedBinding(){
         return BindingBuilder
-                .bind(courierQueue())
-                .to(courierExchange())
+                .bind(courierAssignedQueue())
+                .to(courierAssignedExchange())
                 .with(routingKey);
+    }
+
+
+
+    @Bean
+    public Queue courierDeliveredQueue(){
+        return QueueBuilder.durable(queueName1).build();
+    }
+
+    @Bean
+    public DirectExchange courierDeliveredExchange(){
+        return new DirectExchange(exchangeName1);
+    }
+
+    @Bean
+    public Binding courierDeliveredBinding(){
+        return BindingBuilder
+                .bind(courierDeliveredQueue())
+                .to(courierDeliveredExchange())
+                .with(routingKey1);
     }
 }
